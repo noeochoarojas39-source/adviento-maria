@@ -65,7 +65,8 @@ transform-origin:50% 100%;animation:sube .7s cubic-bezier(.2,.9,.3,1.2)}
 .tarjeta .dia{font-family:var(--script);font-size:34px;color:var(--terra);text-align:center;line-height:1}
 .tarjeta h2{font-family:var(--serif);font-size:27px;color:var(--vino);text-align:center;margin:4px 0 12px;line-height:1.1}
 .foto{margin:0 0 14px;background:#fff;padding:8px 8px 10px;box-shadow:0 3px 10px rgba(0,0,0,.18);transform:rotate(-1.2deg)}
-.foto img,.foto .ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:linear-gradient(135deg,#f0d9c4,#e8b9b0)}
+.foto img{width:100%;max-height:62vh;object-fit:contain;display:block;background:#f3e6d0}
+.foto .ph{width:100%;aspect-ratio:4/3;display:block;background:linear-gradient(135deg,#f0d9c4,#e8b9b0)}
 .ph{display:flex;align-items:center;justify-content:center;font-size:54px}
 .foto figcaption{font-family:var(--serif);font-style:italic;font-size:16px;text-align:center;margin-top:8px;color:#6a4a50}
 .frase{font-family:var(--serif);font-size:20px;line-height:1.4;text-align:center;color:var(--tinta)}
@@ -113,27 +114,27 @@ const MES_ADVIENTO = 11;     // diciembre (0 = enero)
 /* ===== CONTENIDO DE EJEMPLO (reemplázalo con sus recuerdos) =====
    x: tipo de extra → "vale" | "cancion" | "nota" | "" */
 const DEFAULT_DAYS = [
-{t:"Empieza nuestra cuenta regresiva",q:"Hoy abrimos la primera cajita. Veinticinco días para recordarte lo que significas para mí.",i:"./fotos/dia-01.jpg",c:"Tú, como te veo yo",x:"nota",e:"Cada día habrá una sorpresa. Hoy la sorpresa eres tú."},
+{t:"Aquí empieza todo",q:"María, hoy empieza una cuenta regresiva distinta: 25 días, 25 cajitas y una sola razón. Tú.",i:"./fotos/dia-01.jpg",c:"Así te veo yo",x:"nota",e:"Mañana habrá otra cajita. Hoy solo quiero que sonrías."},
 {t:"Tu sonrisa",q:"Hay sonrisas bonitas, y luego está la tuya, que me arregla cualquier día.",i:"./fotos/dia-02.jpg",c:"Tu sonrisa me alegra cualquier día",x:"",e:""},
-{t:"Vale por un desayuno",q:"Porque empezar el día contigo ya es un buen plan.",i:"",c:"",x:"vale",e:"Vale por un desayuno hecho por Noé, en la cama o donde tú quieras."},
+{t:"Contigo basta",q:"No necesito un día perfecto. Con que aparezcas tú, ya es bueno.",i:"",c:"",x:"",e:""},
 {t:"Nuestra canción",q:"Hay canciones que suenan distinto desde que te conozco.",i:"./fotos/dia-04.jpg",c:"Con tus animalitos favoritos",x:"cancion",e:"Escribe aquí el nombre de la canción · Artista"},
 {t:"Lo que admiro de ti",q:"Tu forma de cuidar a los demás sin pedir nada a cambio. Te lo digo poco, pero lo pienso mucho.",i:"",c:"",x:"",e:""},
-{t:"Un paseo contigo",q:"No importa a dónde vayamos, lo mejor del camino es ir de tu mano.",i:"",c:"",x:"vale",e:"Vale por una caminata al atardecer, con helado incluido."},
-{t:"Gracias",q:"Gracias por tu paciencia, por tus mensajes y por quedarte cuando todo era incierto.",i:"",c:"",x:"nota",e:"Si hoy tuvieras un mal momento, léeme otra vez."},
-{t:"Nuestra primera vez",q:"Todavía me acuerdo de lo nerviosos que estábamos. Y de lo bien que se sintió.",i:"",c:"",x:"",e:""},
-{t:"Noche de películas",q:"Mantita, palomitas y tú. No necesito más.",i:"",c:"",x:"vale",e:"Vale por una noche de películas: tú eliges todas."},
+{t:"Un paseo contigo",q:"No importa a dónde vayamos, lo mejor del camino es ir de tu mano.",i:"./fotos/dia-06.jpg",c:"Sin prisa, contigo",x:"vale",e:"Vale por una caminata al atardecer, con helado incluido."},
+{t:"Gracias",q:"Gracias por tu paciencia, por tus mensajes y por quedarte cuando todo era incierto.",i:"./fotos/dia-07.jpg",c:"Mi calma",x:"nota",e:"Si hoy tuvieras un mal momento, léeme otra vez."},
+{t:"Nuestra primera vez",q:"Todavía me acuerdo de lo nerviosos que estábamos. Y de lo bien que se sintió.",i:"./fotos/dia-08.jpg",c:"Tu mirada me tranquiliza",x:"",e:""},
+{t:"Noche de películas",q:"Mantita, palomitas y tú. No necesito más.",i:"./fotos/dia-09.jpg",c:"Tú, siempre tú",x:"vale",e:"Vale por una noche de películas: tú eliges todas."},
 {t:"Playlist para ti",q:"Armé una lista pensando en las cosas que me haces sentir.",i:"./fotos/dia-10.jpg",c:"Mi vista favorita",x:"cancion",e:"Playlist \"María\": pega aquí el enlace de Spotify"},
 {t:"Tus abrazos",q:"Ahí es donde mejor me siento: en tus brazos, sin prisa.",i:"",c:"",x:"",e:""},
 {t:"Un sueño juntos",q:"Me imagino un futuro lleno de viajes, risas y domingos tranquilos contigo.",i:"",c:"",x:"nota",e:"Escribe tres lugares que quisieras conocer conmigo."},
 {t:"Vale por un masaje",q:"Porque a veces el mejor regalo es descansar.",i:"",c:"",x:"vale",e:"Vale por un masaje de 20 minutos, sin quejas de mi parte."},
 {t:"Nuestras risas",q:"Contigo hasta lo más tonto se vuelve un recuerdo que guardo.",i:"./fotos/dia-14.jpg",c:"Salió movida, pero qué bien nos reímos",x:"",e:""},
-{t:"Cita sorpresa",q:"Prepárate: algún día de estos te invito a algo especial.",i:"",c:"",x:"vale",e:"Vale por una cita sorpresa organizada por Noé."},
-{t:"Lo que me enseñaste",q:"Contigo aprendí que querer también es escuchar, esperar y celebrar lo pequeño.",i:"",c:"",x:"nota",e:"Cuéntame hoy algo que yo te haya enseñado a ti."},
+{t:"Cita sorpresa",q:"Prepárate: algún día de estos te invito a algo especial.",i:"./fotos/dia-15.jpg",c:"Una noche contigo",x:"vale",e:"Vale por una cita sorpresa organizada por Noé."},
+{t:"Lo que me enseñaste",q:"Contigo aprendí que querer también es escuchar, esperar y celebrar lo pequeño.",i:"./fotos/dia-16.jpg",c:"Pensando en ti",x:"nota",e:"Cuéntame hoy algo que yo te haya enseñado a ti."},
 {t:"Tu lugar favorito",q:"Mi lugar favorito es cualquiera donde estés tú.",i:"./fotos/dia-17.jpg",c:"En nuestra banca",x:"",e:""},
-{t:"Canción para escuchar juntos",q:"Ponla fuerte y baila conmigo, aunque sea a la distancia.",i:"",c:"",x:"cancion",e:"Escribe aquí la canción · Artista"},
+{t:"Canción para escuchar juntos",q:"Ponla fuerte y baila conmigo, aunque sea a la distancia.",i:"./fotos/dia-18.jpg",c:"Bailando a la distancia",x:"cancion",e:"Escribe aquí la canción · Artista"},
 {t:"Vale por un favor",q:"Sin preguntas ni excusas.",i:"",c:"",x:"vale",e:"Vale por un favor a tu elección (excepto lavar los platos de un mes 😄)."},
 {t:"Carta corta",q:"Si pudiera elegir de nuevo, te elegiría otra vez. Y otra. Y otra.",i:"",c:"",x:"",e:""},
-{t:"Recuerdo favorito",q:"De todos los momentos, este es el que más repaso cuando te extraño.",i:"",c:"",x:"nota",e:"Responde con tu recuerdo favorito de nosotros."},
+{t:"Recuerdo favorito",q:"De todos los momentos, este es el que más repaso cuando te extraño.",i:"./fotos/dia-21.jpg",c:"Así te miro yo",x:"nota",e:"Responde con tu recuerdo favorito de nosotros."},
 {t:"Vale por una tarde de postres",q:"Dulce como tú, pero con un poco más de azúcar.",i:"",c:"",x:"vale",e:"Vale por una tarde de postres. Tú eliges el lugar."},
 {t:"Casi Navidad",q:"Falta poco y ya tengo ganas de abrazarte bajo las luces.",i:"",c:"",x:"cancion",e:"Villancico o canción navideña de nuestra playlist"},
 {t:"Nochebuena",q:"Esta noche tan especial quiero agradecerte por cada momento. Eres mi mejor regalo del año.",i:"./fotos/dia-24.jpg",c:"Aquí me siento en casa",x:"vale",e:"Vale por un brindis de medianoche solo tú y yo."},
